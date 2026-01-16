@@ -1,0 +1,17 @@
+local lib = {}
+
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+
+function lib:_PathTo(position)
+	if not position or typeof(position)~='Vector3' then return end
+	local player=game.Players.LocalPlayer
+	local path = game.PathfindingService
+	local wp = path:FindPathAsync(player.Character.PrimaryPart.Position,position)
+	for _,point in pairs(wp:GetWaypoints()) do
+		local walk_to=point.Position
+		player.Character:WaitForChild("Humanoid"):MoveTo(walk_to)
+		player.Character:WaitForChild("Humanoid").MoveToFinished:Wait()
+	end
+end
+
+return lib
